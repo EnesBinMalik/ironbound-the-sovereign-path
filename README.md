@@ -47,9 +47,9 @@ Oyunun tüm 3D modelleri, dokuları ve sesleri **çalışma zamanında üretilir
 
 | Alan | Uygulama |
 |---|---|
-| **Dünya** | 4 el yapımı bölge, yükseklik haritası tabanlı arazi, taş köprü, kale, maden galerileri, su ve tırmanma noktaları |
+| **Dünya** | 4 el yapımı bölge, yükseklik fonksiyonu tabanlı arazi, taş köprü, kale, maden galerileri, su ve tırmanma noktaları |
 | **Savaş** | Hafif/ağır saldırı, kombo, kalkan bloğu, 240 ms'lik parry penceresi, riposte, yay ve hançer balistiği |
-| **Düşmanlar** | 14 düzenli düşman/hayvan arketipi + 4 boss; devriye, takip, kuşatma ve faz geçişi davranışları |
+| **Düşmanlar** | 14 düzenli düşman/hayvan + 4 boss; devriye, takip, kuşatma ve faz geçişi davranışları |
 | **Hayatta kalma** | 24 saatlik gün döngüsü, bölgeye göre hava, ıslaklık, vücut sıcaklığı ve hipotermi hasarı |
 | **Zanaat** | 30 eşya, 13 tarif, demirci ocağı, ağırlıklı envanter (35 kg / 53 kg), ekipman ve dayanıklılık |
 | **Gelişim** | 3 dallı yetenek ağacı (12 düğüm), seviye sistemi, ustalık puanı, gümüş akçe ekonomisi |
@@ -81,8 +81,8 @@ Bölgeler `WorldBuilder` içinde yükseklik fonksiyonu, prop yerleşimleri ve ç
 
 ## Savaş sistemi
 
-- **Hafif saldırı:** Sol tık; 2,75 m erişim, 120° ön yay.
-- **Ağır saldırı:** Sol tuşu **≥ 0,32 s** basılı tut; 3,1 m erişim, kalkanı kırar, mermi zırhını deler.
+- **Hafif saldırı:** Sol tık; 2,75 m erişim, 151° ön yay.
+- **Ağır saldırı:** Sol tuşu **≥ 0,32 s** basılı tut; 3,1 m erişim, kalkanı kırar; zırh delme yeteneğiyle daha fazla hasar verir.
 - **Parry:** Sağ tuşla kalkanı kaldırdıktan sonraki **ilk 0,24 s**. Zamanlama tutarsa hit-stop oluşur ve düşman sersemler.
 - **Riposte:** Sersemlemiş düşmana vuruş; hasar **×1,75** (yetenekle **×2,2**).
 - **Okçuluk:** Sağ tuşla nişan al, sol tuşu bırakarak at. Çekiş süresi hızı (36 → 52 m/s) ve hasarı (**×0,65 → ×1,30**) belirler.
@@ -255,9 +255,9 @@ Projede özel bir `.env` değişkeni veya API anahtarı gerekmez; tüm sistemler
 
 - Yüksek kalitede 2048², düşük kalitede 1024² gölge haritası; yazılımsal WebGL algılanırsa gölgeler otomatik kapanır.
 - Çözünürlük ölçeği ve FPS sınırı ayarlardan değiştirilebilir; varsayılan 60 FPS.
-- Sahne nesneleri bölge bazında kurulur; uzak bölgelerin ağır prop'ları yüklenmez.
+- Dünya tek sahnede kurulur; bölge geçişlerinde yeniden yükleme ekranı yoktur.
 - Sesler ilk kullanıcı etkileşiminde başlatılır (tarayıcı otomatik oynatma politikası).
-- Chrome, Edge, Firefox ve Safari'nin güncel sürümlerinde test edilmiştir; Gamepad desteği tarayıcıya bağlıdır.
+- Chrome ve Edge üzerinde test edilmiştir; Firefox/Safari ve gamepad davranışı tarayıcı ve cihaz sürücüsüne bağlıdır.
 
 ---
 
